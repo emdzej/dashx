@@ -178,15 +178,19 @@ const alpinaBatteryChargeLamp: SignalDecoder<boolean> = {
   decode: (f) => bit(f.data, 5, 0) === 1,
 };
 
-/** Oil level (MSS54HP-only). DME4 B6 → (raw − 158) / 10 → L.
- *  Min: 0x80 / 0xC0 (−3.0 L), Max: 0xBE / 0xFE (+3.2 L). */
+/** Oil level above the MIN mark, M3 CSL software only. DME4 B6: the low six
+ *  bits → (code − 30) / 10 → L, so −3.0 to +3.2 L; the top two bits are flags.
+ *  Raw 0 means no value, and is all a normal MSS54 / MSS54HP ever sends. */
 const oilLevelMss54: SignalDecoder = {
   id: "OIL_LEVEL",
   label: "Oil lvl",
   unit: "L",
   canId: 0x545,
   rateHz: 100,
-  decode: (f) => (u8(f.data, 6) - 158) / 10,
+  decode: (f) => {
+    const raw = u8(f.data, 6);
+    return raw === 0 ? null : ((raw & 0x3f) - 30) / 10;
+  },
 };
 
 /** Tire pressure warning (MSS54-only). DME4 B7.0. */

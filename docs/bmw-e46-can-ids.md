@@ -48,7 +48,7 @@ or omit it entirely:
 | Oil pressure low | DME4 **B7.7** | not broadcast (B7 unused) |
 | Tire pressure (MSS54) | DME4 **B7.0** | not broadcast |
 | Alpina battery lamp | DME4 **B5.0** | not broadcast |
-| Oil level (MSS54HP) | DME4 **B6** | not broadcast |
+| Oil level (M3 CSL software only) | DME4 **B6** | not broadcast |
 
 The DASHX `bmwE46Ms42` profile drops the MS43-only signals from the
 displayed signal list, and re-defines `TQI_MAF_CAN` + `ERR_AMT_CAN`
@@ -136,9 +136,15 @@ MS43 only:
 | B3.7 | Upshift indicator | bit |
 | B4 | TOIL_CAN (oil temp) | raw − 48 → °C |
 | B5.0 | Alpina Roadster battery chargelight | bit |
-| B6 | Oil level (MSS54HP) | (raw − 158) / 10 → L |
+| B6 | Oil level, M3 CSL software only (see below) | ((raw & 0x3F) − 30) / 10 → L above MIN; raw 0 = no value |
 | B7.0 | Tire pressure (MSS54) | bit |
 | B7.7 | Oil pressure low | bit |
+
+> **Oil level comes from CSL software only**, in litres above (+) or below (−)
+> the MIN mark. The top two bits are flags. On a normal E46 M3
+> (MSS54 and MSS54HP) B6 is always 0. Those cars send only flags in B3:
+> B3.0 low, B3.1 very low, B3.2 sensor fault. Checked against several
+> software versions, not on a car.
 
 ### 0x153 — ASC1 (10-20 ms)
 **Source:** ASC/DSC.

@@ -58,7 +58,7 @@ const DESCRIPTIONS: Record<string, string> = {
   UPSHIFT: "Upshift indicator. MS43-only. 0x545 B3.7.",
   OIL_TEMP: "Oil temperature (TOIL_CAN). MS43-only. 0x545 B4 − 48 °C. Range -48 to 206.",
   LAMP_ALPINA_BATTERY_CHARGE: "Alpina Roadster battery chargelight. 0x545 B5.0. Reads 0 on non-Alpina cars.",
-  OIL_LEVEL: "Engine oil level (MSS54HP only — M3 CSL). 0x545 B6 → (raw-158)/10 L.",
+  OIL_LEVEL: "Engine oil level above the MIN mark (M3 CSL software only; no value on a normal M3). 0x545 B6 → ((raw & 0x3F) - 30)/10 L.",
   LAMP_TIRE_PRESSURE: "Tire pressure warning (MSS54 only). 0x545 B7.0.",
   LAMP_OIL_PRESSURE_LOW: "Engine oil pressure low. MS43-only. 0x545 B7.7.",
   FUEL_CONSUMPTION_RAW: "Fuel consumption counter (FCO). 0x545 B1-B2 LE. Cluster integrates for instant-fuel display.",
