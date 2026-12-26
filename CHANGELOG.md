@@ -4,6 +4,21 @@ All notable changes to **dashx** are documented here. Versions follow
 [Semantic Versioning](https://semver.org/); format adapted from
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 0.2.2 — 2026-12-26 — Oil level on the M3
+
+The oil level on CAN ID 0x545 was decoded with the wrong meaning: a
+normal E46 M3 showed −15.8 L.
+
+### Fixed
+
+- Oil level (`OIL_LEVEL`, 0x545 byte 6) shows no value when the car
+  sends none, which is always the case on a normal M3 (MSS54 and
+  MSS54HP). Only M3 CSL software sends it.
+- On CSL software it now reads as litres above (+) or below (−) the MIN
+  mark, not as a total.
+- `docs/bmw-e46-can-ids.md` says the same. Checked against several
+  software versions, not on a car.
+
 ## 0.2.1 — 2026-07-06 — connect() idempotence
 
 Prophylactic patch. `useEmbeddedAutoConnect`'s `$effect` re-runs on
