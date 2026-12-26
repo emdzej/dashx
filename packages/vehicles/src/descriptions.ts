@@ -22,7 +22,7 @@ const DESCRIPTIONS: Record<string, string> = {
   IGNITION_ON: "Terminal 15 / ignition on (LV_SWI_IGK). 0x316 B0.0.",
   CRANK_ERROR: "Crankshaft sensor error (LV_F_N_ENG). 0x316 B0.1.",
   ASC_ACK: "ASC1 received OK by DME within last 500 ms (LV_ACK_TCS). 0x316 B0.2.",
-  GEAR_CHANGE_OK: "Gear change permitted (LV_ERR_GC). 0x316 B0.3. 1 = OK to shift.",
+  GEAR_CHANGE_OK: "Gear change possible (LV_ERR_GC). 0x316 B0.3. 1 = possible, 0 = not or only partly.",
   MAF_ERROR: "MAF sensor error (LV_F_SUB_TQI). 0x316 B0.7.",
   CHARGE_INTERVENTION_STATE: "Charge intervention state (SF_TQD, 2-bit). 0=OK, 1=IGA limit, 2=actuators closed, 3=limited dynamics. 0x316 B0.4-5.",
 
@@ -50,8 +50,8 @@ const DESCRIPTIONS: Record<string, string> = {
   LAMP_CRUISE: "Cruise main switch indicator (LV_MAIN_SWI_CRU). 0x545 B0.3.",
   LAMP_EML: "EML — electronic throttle warning (LV_ETC_DIAG). 0x545 B0.4.",
   LAMP_FUEL_CAP: "Fuel tank cap loose / EVAP system warning (LV_FUC_CAN). 0x545 B0.6.",
-  LAMP_OIL_CONSUMPTION: "Oil consumption LED. MS43: consumption; MS42: M5-cluster oil-level error. 0x545 B3.0.",
-  LAMP_OIL_LOSS: "Oil loss LED. MS43: loss; MS42: oil-level warning. 0x545 B3.1.",
+  LAMP_OIL_CONSUMPTION: "Oil lamp; meaning depends on the DME. MS43: oil consumption. MSS54 (M3): oil level low. MS42: M5-cluster oil-level error (unverified). 0x545 B3.0.",
+  LAMP_OIL_LOSS: "Oil lamp; meaning depends on the DME. MS43: oil loss. MSS54 (M3): oil level very low. MS42: oil-level warning (unverified). 0x545 B3.1.",
   LAMP_OIL_SENSOR_FAULT: "Oil sensor LED. MS43: sensor fault; MS42: M5 LED. 0x545 B3.2.",
   LAMP_COOLANT_OVERHEAT: "Coolant overheating lamp (LV_TEMP_ENG, c_tco_tmot_sta). 0x545 B3.3.",
   WARMUP_LEDS: "M-Cluster warm-up LED count (0-7). 0x545 B3.4-6.",
@@ -88,7 +88,7 @@ const DESCRIPTIONS: Record<string, string> = {
   ACCEL_X_RAW: "Longitudinal acceleration raw (AX_REF, signed 10-bit). 0x1F3 B3 + B4.0-1. No scale documented.",
   ACCEL_Y_RAW: "Lateral acceleration raw (AY_REF, signed 10-bit). 0x1F3 B4.6-7 + B5. No scale documented.",
   DSC_REGULATING: "DSC currently regulating (DSC_REG). 0x1F3 B4.2.",
-  STEERING_HBA: "Steering helper / hydraulic brake assist (S_HBA). 0x1F3 B4.3.",
+  STEERING_HBA: "S_HBA. The source gives no meaning; possibly hydraulic brake assist. 0x1F3 B4.3.",
 
   /* LWS1 0x1F5 */
   STEERING_ANGLE: "Steering wheel angle (ANG_PSTE). 0x1F5 B0-B1 BE signed × 0.04394°. + = counterclockwise.",

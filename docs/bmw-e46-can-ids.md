@@ -197,7 +197,7 @@ Min raw `0x002C` (=44) → 0 km/h; clamped to ≥0 by DASHX.
 | B2.4-7 | BAS_STAT | 4-bit |
 | B3 + B4.0-1 | AX_REF (longitudinal acceleration) | 10-bit signed raw |
 | B4.2 | DSC_REG | bit |
-| B4.3 | S_HBA (steering helper) | bit |
+| B4.3 | S_HBA (meaning not given by the wiki) | bit |
 | B4.4-5 | BAS_CODE | 2-bit |
 | B4.6-7 + B5 | AY_REF (lateral acceleration) | 10-bit signed raw |
 | B6 | BAS_DATEN | raw |
